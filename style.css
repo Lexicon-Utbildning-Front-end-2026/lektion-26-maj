@@ -57,28 +57,12 @@ ol[role='list'] {
    ============================================================================ */
 
 :root {
-    /* Typography */
+    /* typography */
     --ff-main: 'Hanken Grotesk', sans-serif;
     --ff-headings: 'Hanken Grotesk', sans-serif;
     --ff-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
-    --fs-xs: .75rem;
-    --fs-sm: .875rem;
-    --fs-lg: 1.25rem;
-    --fs-xl: 1.875rem;
-    --fs-2xl: 2.25rem;
-    --fs-3xl: 3rem;
-
-    --lh-tight: 1.1;
-    --lh-normal: 1.5;
-
-    --fw-normal: 400;
-    --fw-semi-bold: 500;
-    --fw-bold: 700;
-    --fw-extra-bold: 900;
-
-    /* Colors (Simplified & Improved) */
-
+    /* colors (Mostly from Tailwind) */
     --clr-white: hsl(0, 0%, 100%);
     --clr-black: hsl(240, 15%, 10%);
     --clr-gray-50: hsl(240, 10%, 97%);
@@ -100,11 +84,31 @@ ol[role='list'] {
     --clr-slate-200: oklch(92.9% 0.013 255.508);
     --clr-slate-100: oklch(96.8% 0.007 247.896);
 
-    /* Spacing */
+    /* font-sizes */
+    --fs-xs: .75rem;
+    --fs-sm: .875rem;
+    --fs-lg: 1.25rem;
+    --fs-xl: 1.875rem;
+    --fs-2xl: 2.25rem;
+    --fs-3xl: 3rem;
+
+    /* line-heights */
+    --lh-tight: 1.1;
+    --lh-normal: 1.5;
+
+    /* font-weights */
+    --fw-normal: 400;
+    --fw-semi-bold: 500;
+    --fw-bold: 700;
+    --fw-extra-bold: 900;
+
+    /* spacing */
     --spacing-base: .25rem;
 
+    /* not used, only as an example */
     --section-py: clamp(5rem, 2.5rem + 12.5vw, 10rem);
 
+    /* border radii */
     --border-radius-round: 100vw;
     --border-radius-sm: .25rem;
     --border-radius-md: .75rem;
@@ -119,6 +123,8 @@ body {
     font-family: var(--ff-main);
     font-optical-sizing: auto;
     line-height: var(--lh-normal);
+
+    color: var(--clr-slate-600);
 }
 
 h1,
@@ -156,9 +162,7 @@ h4 {
     font-size: var(--fs-lg);
 }
 
-p {
-    color: var(--clr-slate-600);
-}
+
 
 a {
     text-decoration: none;
@@ -226,6 +230,7 @@ main>section {
     font-size: var(--fs-xs);
 }
 
+/* used for hiding things for seeing users, but show it to screen readers */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -298,8 +303,9 @@ main>section {
 }
 
 
-/* Inspiration https://www.youtube.com/watch?v=h4dHvo09cG4 */
-/* Try this frontend mentor challenge first if you don't want spoilers - https://www.frontendmentor.io/challenges/bento-grid-RMydElrlOj */
+/* More advanced version of a bento grid - https://www.frontendmentor.io/challenges/bento-grid-RMydElrlOj */
+/* Powells version of that grid - https://www.youtube.com/watch?v=h4dHvo09cG4  */
+/* Our bento is far less complex, so we can solve it in a simpler way */
 .bento-grid {
 
     article {
@@ -321,23 +327,20 @@ button {
     background-color: var(--clr-slate-600);
 }
 
+/* cta = call to action */
 .cta {
     h2 {
         font-size: var(--fs-3xl);
     }
 }
 
-
 .hero {
-    color: var(--clr-white);
+    color: var(--clr-slate-400);
     background-color: var(--clr-slate-700);
 
     h2 {
+        color: var(--clr-white);
         font-size: var(--fs-3xl);
-    }
-
-    p {
-        color: var(--clr-slate-400);
     }
 }
 
