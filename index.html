@@ -25,10 +25,10 @@
         <!-- <span class="material-symbols-outlined" data-icon="menu">menu</span> -->
         <h1>FlexGrid Academy</h1>
         <nav aria-label="Main Navigation">
-            <ul role="list">
-                <li><a href="#">Curriculum</a></li>
-                <li><a href="#">Documentation</a></li>
-                <li><a href="#">Resources</a></li>
+            <ul class="nav__list" role="list">
+                <li><a class="nav__item" href="#">Curriculum</a></li>
+                <li><a class="nav__item" href="#">Documentation</a></li>
+                <li><a class="nav__item" href="#">Resources</a></li>
             </ul>
         </nav>
         <span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
@@ -39,12 +39,12 @@
         <section class="hero">
             <div class="hero-inner">
                 <span class="text-accent">Advanced Layout Mastery</span>
-                <h2>Master the Geometry of <span class="text-accent-light">The Modern Web</span></h2>
+                <h2>Master the Geometry of <span class="text-accent-light block">The Modern Web</span></h2>
                 <p>
                     A rigorous, technical curriculum designed for engineers who demand precision. Break free from
                     frameworks and build robust, accessible layouts with pure CSS logic.
                 </p>
-                <div class="hero-actions flex">
+                <div class="flex gap-2">
                     <button>Start Learning</button>
                     <button>View Syllabus</button>
                 </div>
@@ -124,7 +124,7 @@
         </section>
 
         <!-- Why FlexGrid Section -->
-        <section class="banners">
+        <section class="banners flow-lg">
 
             <h2>Why FlexGrid Academy?</h2>
 
@@ -132,8 +132,8 @@
                 <img alt="Code visualization"
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAwsakVm3_2tqM6PI2sAkJ8ZRfBRZRe_8Dhh2DVdiV9KyFHGYKD1v9G0Wk8dcPPWr1lGIHvp4THKCpGNFmLqRKb97Z7XGuGslJXdkdOMt4c3Xh_-21-LUWQrKSKw-pBVAe1IJwHHXNqi-FojQhtewCgypsqATT82sHyzK374Q3jeJcTToZknuHSiC_55sdbfefYsWeB3EFKYAaoaKWrKz4wMAQEzgRVi4mSG3avlQjHYIFbCLHT3schwK0mGqfItwjEWUQ99QKPbk" />
 
-                <div class="banner-content">
-                    <span>Architecture</span>
+                <div class="flow">
+                    <span class="uppercase text-accent font-xs">Architecture</span>
                     <h3>Semantic Integrity</h3>
                     <p>
                         We believe that a beautiful layout is nothing without accessibility. Our curriculum starts
@@ -143,12 +143,12 @@
                 </div>
             </article>
 
-            <article class="banner">
+            <article class="banner" data-type="reverse">
                 <img alt="Performance chart"
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuB64Ck6yUVrEZHrlUyJOC5jGF1wGD1RxjtaSYsBQxz7Wy4CumFmdbnEUVWsyUyk496Mkx5M7rE6QWMvwP1zgyoYBfaJhu4HVjFIAp2yDcFHicDVb5ob4NV93BL-5McverYVeYbSaA1PaH9WNFszd52HbjC4BqJYBlsXSSulcxJirz4RfXG63IdlKGRDht4YLMzu-QnLiaBfFTZWOsKvYGUzT0l4OpCwME07YN_baH3Ppk72OTpPfTHuURtFK3aCt6hnszEaS1oUxWo" />
 
-                <div class="banner-content">
-                    <span>Performance</span>
+                <div class="flow">
+                    <span class="uppercase text-accent font-xs">Performance</span>
                     <h3>Zero-Framework Speed</h3>
                     <p>
                         Frameworks come and go, but the platform is forever. Learn to build enterprise-scale layouts
