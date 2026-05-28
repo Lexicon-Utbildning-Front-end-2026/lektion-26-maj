@@ -305,7 +305,6 @@ main>section {
     padding-block: calc(var(--spacing-base) * 10);
 }
 
-
 .py-16 {
     padding-block: calc(var(--spacing-base) * 16);
 }
@@ -532,6 +531,7 @@ button {
     }
 }
 
+/* TODO: make mobile versions of the header/footer menus */
 .page__header,
 .page__footer {
     display: flex;
