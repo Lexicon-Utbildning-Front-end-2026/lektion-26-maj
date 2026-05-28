@@ -56,14 +56,10 @@
             <h2>Core Curriculum</h2>
             <div class="bento-grid">
 
-                <article>
-                    <header data-type="module">
-                        <div>
-                            <span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
-                            <h3>Fluid Grid Systems</h3>
-                        </div>
-                        <span class="pill">Module 01</span>
-                    </header>
+                <article data-type="featured">
+                    <span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+                    <h3>Fluid Grid Systems</h3>
+                    <span class="pill">Module 01</span>
                     <p>
                         Deep dive into fractional units (fr), repeat functions, and the mathematics of responsive
                         columns without media queries. Master the `grid-template-areas` for semantic layout integrity.
@@ -78,9 +74,7 @@
                 </article>
 
                 <article>
-                    <header>
-                        <h3>Your Progress</h3>
-                    </header>
+                    <h3>Your Progress</h3>
                     <p>Track your journey through the Academy tracks.</p>
                     <footer>
                         <div>
@@ -91,10 +85,8 @@
                 </article>
 
                 <article>
-                    <header>
-                        <span class="material-symbols-outlined" data-icon="flex_direction">flex_direction</span>
-                        <h3>Flexbox Dynamics</h3>
-                    </header>
+                    <span class="material-symbols-outlined" data-icon="flex_direction">flex_direction</span>
+                    <h3>Flexbox Dynamics</h3>
                     <p>
                         Understanding the axis system. Cross-alignment, growth factors, and shrink ratios for fluid
                         components.
@@ -102,20 +94,16 @@
                 </article>
 
                 <article>
-                    <header>
-                        <span class="material-symbols-outlined" data-icon="variables">variables</span>
-                        <h3>Variable Logic</h3>
-                    </header>
+                    <span class="material-symbols-outlined" data-icon="variables">variables</span>
+                    <h3>Variable Logic</h3>
                     <p>
                         Creating design tokens with CSS custom properties for dynamic, themeable layout engines.
                     </p>
                 </article>
 
                 <article>
-                    <header>
-                        <span class="material-symbols-outlined" data-icon="terminal">terminal</span>
-                        <h3>Layout Sandbox</h3>
-                    </header>
+                    <span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+                    <h3>Layout Sandbox</h3>
                     <p>
                         An integrated development environment for testing your Grid and Flex theories in real-time.
                     </p>
@@ -165,7 +153,7 @@
             <h2>Ready to Build the Future?</h2>
             <p>Join 5,000+ developers mastering the art of layout engineering.</p>
             <form action="/subscribe" method="POST" class="cta-form">
-                <label for="cta-email" class="visually-hidden">Email Address</label>
+                <label for="cta-email" class="sr-only">Email Address</label>
                 <input id="cta-email" placeholder="Enter your email" type="email" required />
                 <button type="submit">Enroll Now<span class="material-symbols-outlined">
                         rocket_launch
@@ -182,15 +170,15 @@
             <p>© 2024 FlexGrid Academy. Built for Accessibility.</p>
         </div>
         <nav aria-label="Footer Navigation">
-            <ul role="list">
-                <li><a href="#">Documentation</a></li>
+            <ul class="nav__list" role="list">
+                <li><a class="nav__item" href="#">Documentation</a></li>
                 <li><a href="#">Curriculum</a></li>
                 <li><a href="#">WCAG Guide</a></li>
                 <li><a href="#">Privacy</a></li>
             </ul>
 
         </nav>
-        <ul role="list">
+        <ul class="social-media" role="list">
             <li>
                 <a href="#" class="material-symbols-outlined" data-icon="language"
                     aria-label="Select Language">language</a>

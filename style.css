@@ -325,11 +325,61 @@ main>section {
 /* Powells version of that grid - https://www.youtube.com/watch?v=h4dHvo09cG4  */
 /* Our bento is far less complex, so we can solve it in a simpler way */
 .bento-grid {
+    display: grid;
+    gap: calc(var(--spacing-base) * 6);
 
+    /* TODO: I should probably move this out of the nested structure since it's quite big and I might want to reuse it */
     article {
+        display: grid;
+        gap: calc(var(--spacing-base) * 3);
+        align-content: start;
+
+        /* I decided to go with named areas here instead */
+        /* This keeps the html the same for all, but still gives me a way to decide where everything goes */
+        /* I could use absolute position for example for the pill, but I rather avoid that (spacing issues is one reason to avoid it) */
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "icon    pill"
+            "heading heading"
+            "body    body"
+            "footer  footer";
+
         border: 1px solid var(--clr-slate-200);
         padding: calc(var(--spacing-base) * 8);
         border-radius: var(--border-radius-md);
+
+        /* here I just say which area to put the content in */
+        .material-symbols-outlined {
+            grid-area: icon;
+        }
+
+        .pill:not(footer .pill) {
+            grid-area: pill;
+            justify-self: end;
+        }
+
+        h3 {
+            grid-area: heading;
+        }
+
+        p {
+            grid-area: body;
+        }
+
+        footer {
+            grid-area: footer;
+        }
+
+
+    }
+
+    /* only use 3 columns and the first span if above 48rem in width */
+    @media (width >=48rem) {
+        grid-template-columns: repeat(3, 1fr);
+
+        article[data-type="featured"] {
+            grid-column: span 2;
+        }
     }
 
 }
@@ -353,8 +403,35 @@ button {
 
 /* cta = call to action */
 .cta {
+    display: grid;
+    gap: calc(var(--spacing-base) * 4);
+    justify-items: center;
+
+    padding-block: calc(var(--spacing-base) * 16);
+
+    text-align: center;
+
+
     h2 {
         font-size: var(--fs-3xl);
+    }
+
+    .cta-form {
+        display: flex;
+        gap: calc(var(--spacing-base) * 4);
+        flex-wrap: wrap;
+        justify-content: center;
+
+        padding-inline: 6rem;
+
+        input {
+            padding: 1rem;
+        }
+
+        input,
+        button {
+            flex-grow: 1;
+        }
     }
 }
 
@@ -382,32 +459,43 @@ button {
     }
 }
 
+.page__header,
 .page__footer {
-    background-color: var(--clr-slate-100);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: calc(var(--spacing-base) * 2);
 }
 
 .page__header {
     position: sticky;
     top: 0;
     z-index: 1000;
+    background-color: var(--clr-white);
+}
 
+.page__footer {
+    background-color: var(--clr-slate-100);
+}
+
+.social-media {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
     gap: calc(var(--spacing-base) * 2);
 
-    background-color: var(--clr-white);
+    >* {
+        padding: calc(var(--spacing-base) * 3);
+    }
+}
 
-    .nav__list {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: calc(var(--spacing-base) * 4);
+.nav__list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: calc(var(--spacing-base) * 4);
 
-        .nav__item {
-            display: block;
-            padding: calc(var(--spacing-base) * 4);
-        }
+    .nav__item {
+        display: block;
+        padding: calc(var(--spacing-base) * 4);
     }
 }
 
@@ -422,11 +510,20 @@ button {
     font-family: var(--ff-mono);
     font-size: var(--fs-sm);
 
+
+    white-space: nowrap;
+
     padding-block: calc(var(--spacing-base) * 2);
     padding-inline: calc(var(--spacing-base) * 4);
 
     background-color: var(--clr-blue-50);
     border-radius: var(--border-radius-round);
+
+    /* exception could also be nestet */
+    /* &[data-type="outline"] {
+        background-color: transparent;
+        border: 1px solid var(--clr-slate-200);
+    } */
 }
 
 .pill[data-type="outline"] {
