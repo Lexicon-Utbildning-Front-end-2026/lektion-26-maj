@@ -74,13 +74,15 @@ ol[role='list'] {
     --clr-blue-400: oklch(70.7% 0.165 254.624);
     --clr-blue-600: oklch(54.6% 0.245 262.881);
 
-    --clr-slate-800: oklch(12.9% 0.042 264.695);
-    --clr-slate-700: oklch(21.6% 0.027 264.695);
-    --clr-slate-600: oklch(44.6% 0.043 257.281);
-    --clr-slate-400: oklch(70.4% 0.04 256.788);
-    --clr-slate-300: oklch(86.9% 0.022 252.894);
-    --clr-slate-200: oklch(92.9% 0.013 255.508);
+    --clr-slate-50: oklch(98.4% 0.003 247.858);
     --clr-slate-100: oklch(96.8% 0.007 247.896);
+    --clr-slate-200: oklch(92.9% 0.013 255.508);
+    --clr-slate-300: oklch(86.9% 0.022 252.894);
+    --clr-slate-400: oklch(70.4% 0.04 256.788);
+    --clr-slate-600: oklch(44.6% 0.043 257.281);
+    --clr-slate-700: oklch(21.6% 0.027 264.695);
+    --clr-slate-800: oklch(12.9% 0.042 264.695);
+    --clr-slate-950: oklch(12.9% 0.042 264.695);
 
     /* font-sizes */
     --fs-xs: .75rem;
@@ -108,7 +110,7 @@ ol[role='list'] {
 
     /* border radii */
     --border-radius-round: 100vw;
-    --border-radius-sm: .25rem;
+    --border-radius-sm: .5rem;
     --border-radius-md: .75rem;
     --border-radius-lg: 1rem;
 }
@@ -123,6 +125,7 @@ body {
     line-height: var(--lh-normal);
 
     color: var(--clr-slate-600);
+    background-color: var(--clr-slate-50);
 }
 
 h1,
@@ -209,6 +212,14 @@ main>section {
     gap: calc(var(--spacing-base) * 2);
 }
 
+.gap-4 {
+    gap: calc(var(--spacing-base) * 4);
+}
+
+.gap-6 {
+    gap: calc(var(--spacing-base) * 6);
+}
+
 .grid {
     display: grid;
 }
@@ -223,6 +234,14 @@ main>section {
 
 .font-xs {
     font-size: var(--fs-xs);
+}
+
+.font-lg {
+    font-size: var(--fs-lg);
+}
+
+.bold {
+    font-weight: var(--fw-bold);
 }
 
 /* used for hiding things for seeing users, but show it to screen readers */
@@ -282,13 +301,33 @@ main>section {
     text-transform: uppercase;
 }
 
+.py-10 {
+    padding-block: calc(var(--spacing-base) * 10);
+}
+
+
+.py-16 {
+    padding-block: calc(var(--spacing-base) * 16);
+}
+
+.ms-2 {
+    margin-block-start: calc(var(--spacing-base) * 2);
+}
+
+.me-10 {
+    margin-block-end: calc(var(--spacing-base) * 10);
+}
+
+.space-between {
+    justify-content: space-between;
+}
+
 
 /* ============================================================================
    Blocks
    ============================================================================ */
 
 .banners {
-    padding-block: calc(var(--spacing-base) * 16);
     background-color: var(--clr-slate-100);
 
     h2 {
@@ -338,6 +377,7 @@ main>section {
         /* This keeps the html the same for all, but still gives me a way to decide where everything goes */
         /* I could use absolute position for example for the pill, but I rather avoid that (spacing issues is one reason to avoid it) */
         grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto 1fr auto;
         grid-template-areas:
             "icon    pill"
             "heading heading"
@@ -347,9 +387,11 @@ main>section {
         border: 1px solid var(--clr-slate-200);
         padding: calc(var(--spacing-base) * 8);
         border-radius: var(--border-radius-md);
+        background-color: var(--clr-white);
 
         /* here I just say which area to put the content in */
         .material-symbols-outlined {
+            color: var(--clr-blue-600);
             grid-area: icon;
         }
 
@@ -364,13 +406,34 @@ main>section {
 
         p {
             grid-area: body;
+            opacity: .8;
         }
 
         footer {
             grid-area: footer;
         }
 
+        &:nth-child(2) {
+            color: var(--clr-white);
+            background-color: var(--clr-blue-600);
+        }
 
+        &:nth-child(3) {
+            background-color: var(--clr-slate-100);
+        }
+
+        &:nth-child(4) {
+            background-color: var(--clr-slate-200);
+        }
+
+        &:nth-child(5) {
+            color: var(--clr-white);
+            background-color: var(--clr-slate-950);
+
+            .material-symbols-outlined {
+                color: var(--clr-blue-300);
+            }
+        }
     }
 
     /* only use 3 columns and the first span if above 48rem in width */
@@ -385,20 +448,30 @@ main>section {
 }
 
 
+/* TODO: Add hover/focus states */
 button {
     display: flex;
     gap: calc(var(--spacing-base) * 3);
+    align-items: center;
+    justify-content: center;
 
-    padding-inline: calc(var(--spacing-base) * 6);
-    padding-block: calc(var(--spacing-base) * 4);
+    padding-inline: calc(var(--spacing-base) * 10);
+    padding-block: calc(var(--spacing-base) * 6);
 
     font-weight: var(--fw-extra-bold);
 
     border: 0;
     border-radius: var(--border-radius-sm);
 
+    cursor: pointer;
+
     color: var(--clr-white);
     background-color: var(--clr-slate-600);
+
+    &[data-type="secondary"] {
+        background-color: var(--clr-blue-600);
+
+    }
 }
 
 /* cta = call to action */
@@ -406,8 +479,6 @@ button {
     display: grid;
     gap: calc(var(--spacing-base) * 4);
     justify-items: center;
-
-    padding-block: calc(var(--spacing-base) * 16);
 
     text-align: center;
 
@@ -425,6 +496,8 @@ button {
         padding-inline: 6rem;
 
         input {
+            border: 1px solid var(--clr-slate-200);
+            border-radius: var(--border-radius-sm);
             padding: 1rem;
         }
 
@@ -472,6 +545,7 @@ button {
     top: 0;
     z-index: 1000;
     background-color: var(--clr-white);
+    border: 1px solid var(--clr-slate-200);
 }
 
 .page__footer {
@@ -529,4 +603,30 @@ button {
 .pill[data-type="outline"] {
     background-color: transparent;
     border: 1px solid var(--clr-slate-200);
+}
+
+.spacer {
+    width: calc(var(--spacing-base) * 16);
+    height: var(--spacing-base);
+    background-color: var(--clr-blue-600);
+
+    border-radius: var(--border-radius-round);
+}
+
+.progress-bar {
+    height: var(--spacing-base);
+    overflow: hidden;
+
+    margin-block: calc(var(--spacing-base) * 2);
+
+    background-color: rgb(from var(--clr-white) r g b / 0.2);
+    border-radius: var(--border-radius-round);
+
+
+    >* {
+        height: 100%;
+        width: 35%;
+
+        background-color: var(--clr-blue-300);
+    }
 }

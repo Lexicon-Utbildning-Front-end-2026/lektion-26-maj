@@ -23,7 +23,7 @@
     <!-- Banner/Header -->
     <header class="page__header">
         <!-- <span class="material-symbols-outlined" data-icon="menu">menu</span> -->
-        <h1>FlexGrid Academy</h1>
+        <h1 class="text-accent-dark">FlexGrid Academy</h1>
         <nav aria-label="Main Navigation">
             <ul class="nav__list" role="list">
                 <li><a class="nav__item" href="#">Curriculum</a></li>
@@ -31,12 +31,12 @@
                 <li><a class="nav__item" href="#">Resources</a></li>
             </ul>
         </nav>
-        <span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+        <span class="material-symbols-outlined text-accent-dark" data-icon="account_circle">account_circle</span>
     </header>
     <main>
 
         <!-- Hero Section -->
-        <section class="hero">
+        <section class="hero py-16">
             <div class="hero-inner">
                 <span class="text-accent">Advanced Layout Mastery</span>
                 <h2>Master the Geometry of <span class="text-accent-light block">The Modern Web</span></h2>
@@ -44,16 +44,17 @@
                     A rigorous, technical curriculum designed for engineers who demand precision. Break free from
                     frameworks and build robust, accessible layouts with pure CSS logic.
                 </p>
-                <div class="flex gap-2">
-                    <button>Start Learning</button>
+                <div class="flex gap-6">
+                    <button data-type="secondary">Start Learning</button>
                     <button>View Syllabus</button>
                 </div>
             </div>
         </section>
 
         <!-- Bento Grid -->
-        <section>
+        <section class="py-16">
             <h2>Core Curriculum</h2>
+            <div class="spacer ms-2 me-10"></div>
             <div class="bento-grid">
 
                 <article data-type="featured">
@@ -77,9 +78,12 @@
                     <h3>Your Progress</h3>
                     <p>Track your journey through the Academy tracks.</p>
                     <footer>
-                        <div>
+                        <div class="font-xs font-mono flex space-between">
                             <span>Total Completion</span>
                             <span>35%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div></div>
                         </div>
                     </footer>
                 </article>
@@ -112,7 +116,7 @@
         </section>
 
         <!-- Why FlexGrid Section -->
-        <section class="banners flow-lg">
+        <section class="banners flow-lg py-16">
 
             <h2>Why FlexGrid Academy?</h2>
 
@@ -149,7 +153,7 @@
         </section>
 
         <!-- Call to Action -->
-        <section class="cta">
+        <section class="cta py-16">
             <h2>Ready to Build the Future?</h2>
             <p>Join 5,000+ developers mastering the art of layout engineering.</p>
             <form action="/subscribe" method="POST" class="cta-form">
@@ -164,9 +168,9 @@
     </main>
 
     <!-- Footer -->
-    <footer class="page__footer">
+    <footer class="page__footer py-10">
         <div>
-            <span>FlexGrid Academy</span>
+            <span class="font-lg bold">FlexGrid Academy</span>
             <p>© 2024 FlexGrid Academy. Built for Accessibility.</p>
         </div>
         <nav aria-label="Footer Navigation">
