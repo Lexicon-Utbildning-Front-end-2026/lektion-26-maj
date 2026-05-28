@@ -179,17 +179,50 @@ a {
 
 /* for now, set a padding for all the major parts of the page */
 /* TODO: change this to use a grid or similar */
-body>header,
+/* body>header,
 body>footer,
 main>section {
     padding-inline: calc(var(--spacing-base) * 16);
 }
-
+ */
 
 
 /* ============================================================================
    Composition
    ============================================================================ */
+
+
+/*
+See these for more info:
+https://www.youtube.com/watch?v=c13gpBrnGEw
+https://www.youtube.com/watch?v=cf-J4ffMBfo
+*/
+.content-grid,
+.fullwidth {
+    display: grid;
+    grid-template-columns:
+        [fullwidth-start] minmax(1rem, 1fr) [content-start] min(100% - 2rem, 70rem) [content-end] minmax(1rem, 1fr) [fullwidth-end];
+    /*  grid-template-rows: [fullwidth-start] auto [fullwidth-end];*/
+}
+
+/* keep the content of the content-grid and fullwidth inside the content container */
+/* .content-grid>*,
+.fullwidth>* {
+    grid-column: content;
+} */
+
+/* a bit more complex but more fancy/explicit version of above */
+.content-grid> :not(.fullwidth),
+.fullwidth> :not(.fullwidth) {
+    grid-column: content;
+}
+
+/* if we have a fullwidth inside of a content-grid put this in the fullwidth container */
+.content-grid>.fullwidth {
+    grid-column: fullwidth;
+}
+
+
 
 .flow>*+* {
     margin-block-start: var(--flow-space, 1em);
@@ -204,8 +237,21 @@ main>section {
    UTILITIES
    ============================================================================ */
 
+/* flex, grid and block utils */
+.block {
+    display: block;
+}
+
 .flex {
     display: flex;
+}
+
+.grid {
+    display: grid;
+}
+
+.space-between {
+    justify-content: space-between;
 }
 
 .gap-2 {
@@ -220,14 +266,7 @@ main>section {
     gap: calc(var(--spacing-base) * 6);
 }
 
-.grid {
-    display: grid;
-}
-
-.block {
-    display: block;
-}
-
+/* font utils */
 .font-mono {
     font-family: var(--ff-mono);
 }
@@ -244,6 +283,10 @@ main>section {
     font-weight: var(--fw-bold);
 }
 
+.uppercase {
+    text-transform: uppercase;
+}
+
 /* used for hiding things for seeing users, but show it to screen readers */
 .sr-only {
     position: absolute;
@@ -256,6 +299,8 @@ main>section {
     white-space: nowrap;
     border-width: 0;
 }
+
+/* color utils */
 
 .text-accent {
     color: var(--clr-blue-400);
@@ -289,6 +334,10 @@ main>section {
     background-color: var(--clr-blue-300);
 }
 
+.bg-slate-100 {
+    background-color: var(--clr-slate-100);
+}
+
 .bg-white {
     background-color: var(--clr-white);
 }
@@ -297,8 +346,10 @@ main>section {
     background-color: var(--clr-black);
 }
 
-.uppercase {
-    text-transform: uppercase;
+/* spacing utils */
+
+.py-2 {
+    padding-block: calc(var(--spacing-base) * 2);
 }
 
 .py-10 {
@@ -309,17 +360,14 @@ main>section {
     padding-block: calc(var(--spacing-base) * 16);
 }
 
-.ms-2 {
+.mt-2 {
     margin-block-start: calc(var(--spacing-base) * 2);
 }
 
-.me-10 {
+.mb-10 {
     margin-block-end: calc(var(--spacing-base) * 10);
 }
 
-.space-between {
-    justify-content: space-between;
-}
 
 
 /* ============================================================================
@@ -412,6 +460,7 @@ main>section {
             grid-area: footer;
         }
 
+        /* I will use nth-child for this now, but in production I would probably use something safer as data-type */
         &:nth-child(2) {
             color: var(--clr-white);
             background-color: var(--clr-blue-600);
@@ -469,14 +518,13 @@ button {
 
     &[data-type="secondary"] {
         background-color: var(--clr-blue-600);
-
     }
 }
 
 /* cta = call to action */
 .cta {
     display: grid;
-    gap: calc(var(--spacing-base) * 4);
+    row-gap: calc(var(--spacing-base) * 4);
     justify-items: center;
 
     text-align: center;
@@ -531,26 +579,71 @@ button {
     }
 }
 
-/* TODO: make mobile versions of the header/footer menus */
-.page__header,
-.page__footer {
+.page__footer-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--spacing-base) * 2);
+
+    text-align: center;
+
+    @media (width >=56rem) {
+        /* or instead of unsetting things we could use local variables instead, might look nicer */
+        flex-direction: unset;
+        text-align: unset;
+        justify-content: space-between;
+    }
+}
+
+
+.page__header-nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: calc(var(--spacing-base) * 2);
+
+    .header-brand-group {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    button {
+        /* reset default button look */
+        /* would better to do this with an extra button class instead, but for now... */
+        background: transparent;
+        border: none;
+        padding: 0;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+
+        display: block;
+        padding: calc(var(--spacing-base) * 4);
+    }
+
+    >nav {
+        display: none;
+    }
+
+    @media (width >=56rem) {
+        >nav {
+            display: block;
+        }
+
+        .header-menu-trigger {
+            display: none;
+        }
+    }
 }
 
 .page__header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: var(--clr-white);
-    border: 1px solid var(--clr-slate-200);
+
+    border-bottom: 1px solid var(--clr-slate-200);
 }
 
-.page__footer {
-    background-color: var(--clr-slate-100);
-}
 
 .social-media {
     display: flex;
@@ -567,7 +660,7 @@ button {
     align-items: center;
     gap: calc(var(--spacing-base) * 4);
 
-    .nav__item {
+    a {
         display: block;
         padding: calc(var(--spacing-base) * 4);
     }

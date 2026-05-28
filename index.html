@@ -21,22 +21,33 @@
 <body>
 
     <!-- Banner/Header -->
-    <header class="page__header">
-        <!-- <span class="material-symbols-outlined" data-icon="menu">menu</span> -->
-        <h1 class="text-accent-dark">FlexGrid Academy</h1>
-        <nav aria-label="Main Navigation">
-            <ul class="nav__list" role="list">
-                <li><a class="nav__item" href="#">Curriculum</a></li>
-                <li><a class="nav__item" href="#">Documentation</a></li>
-                <li><a class="nav__item" href="#">Resources</a></li>
-            </ul>
-        </nav>
-        <span class="material-symbols-outlined text-accent-dark" data-icon="account_circle">account_circle</span>
+
+    <header class="page__header content-grid fullwidth bg-white">
+        <div class="page__header-nav">
+            <div class="header-brand-group text-accent-dark">
+                <button type="button" aria-label="Open main menu" class="header-menu-trigger"><span
+                        class="material-symbols-outlined" data-icon="menu">menu</span></button>
+                <a href="/">
+                    <h1 class="text-accent-dark">FlexGrid Academy</h1>
+                </a>
+            </div>
+            <nav aria-label="Main Navigation">
+                <ul class="nav__list" role="list">
+                    <li><a class="nav__item" href="#">Curriculum</a></li>
+                    <li><a class="nav__item" href="#">Documentation</a></li>
+                    <li><a class="nav__item" href="#">Resources</a></li>
+                </ul>
+            </nav>
+            <button type="button" aria-label="Open user menu" class="header-user-trigger"><span
+                    class="material-symbols-outlined text-accent-dark"
+                    data-icon="account_circle">account_circle</span></button>
+        </div>
     </header>
-    <main>
+
+    <main class="content-grid">
 
         <!-- Hero Section -->
-        <section class="hero py-16">
+        <section class="hero py-16 fullwidth">
             <div class="hero-inner">
                 <span class="text-accent">Advanced Layout Mastery</span>
                 <h2>Master the Geometry of <span class="text-accent-light block">The Modern Web</span></h2>
@@ -54,7 +65,7 @@
         <!-- Bento Grid -->
         <section class="py-16">
             <h2>Core Curriculum</h2>
-            <div class="spacer ms-2 me-10"></div>
+            <div class="spacer mt-2 mb-10"></div>
             <div class="bento-grid">
 
                 <article data-type="featured">
@@ -116,7 +127,7 @@
         </section>
 
         <!-- Why FlexGrid Section -->
-        <section class="banners flow-lg py-16">
+        <section class="banners flow-lg py-16 fullwidth">
 
             <h2>Why FlexGrid Academy?</h2>
 
@@ -153,7 +164,7 @@
         </section>
 
         <!-- Call to Action -->
-        <section class="cta py-16">
+        <section class="cta py-16 fullwidth">
             <h2>Ready to Build the Future?</h2>
             <p>Join 5,000+ developers mastering the art of layout engineering.</p>
             <form action="/subscribe" method="POST" class="cta-form">
@@ -168,30 +179,33 @@
     </main>
 
     <!-- Footer -->
-    <footer class="page__footer py-10">
-        <div>
-            <span class="font-lg bold">FlexGrid Academy</span>
-            <p>© 2024 FlexGrid Academy. Built for Accessibility.</p>
-        </div>
-        <nav aria-label="Footer Navigation">
-            <ul class="nav__list" role="list">
-                <li><a class="nav__item" href="#">Documentation</a></li>
-                <li><a href="#">Curriculum</a></li>
-                <li><a href="#">WCAG Guide</a></li>
-                <li><a href="#">Privacy</a></li>
-            </ul>
+    <footer class="page__footer content-grid fullwidth bg-slate-100">
+        <div class="page__footer-nav py-10">
+            <div>
+                <div class="font-lg bold py-2">FlexGrid Academy</div>
+                <p>© 2024 FlexGrid Academy. Built for Accessibility.</p>
+            </div>
+            <nav aria-label="Footer Navigation">
+                <ul class="nav__list" role="list">
+                    <li><a class="nav__item" href="#">Documentation</a></li>
+                    <li><a href="#">Curriculum</a></li>
+                    <li><a href="#">WCAG Guide</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
 
-        </nav>
-        <ul class="social-media" role="list">
-            <li>
-                <a href="#" class="material-symbols-outlined" data-icon="language"
-                    aria-label="Select Language">language</a>
-            </li>
-            <li>
-                <a href="#" class="material-symbols-outlined" data-icon="share" aria-label="Share page">share</a>
-            </li>
-        </ul>
+            </nav>
+            <ul class="social-media" role="list">
+                <li>
+                    <a href="#" class="material-symbols-outlined" data-icon="language"
+                        aria-label="Select Language">language</a>
+                </li>
+                <li>
+                    <a href="#" class="material-symbols-outlined" data-icon="share" aria-label="Share page">share</a>
+                </li>
+            </ul>
+        </div>
     </footer>
+
 </body>
 
 </html>
